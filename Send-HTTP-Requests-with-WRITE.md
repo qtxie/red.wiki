@@ -15,7 +15,7 @@ The default behavior is to assume the post data should be considered as `applica
 		option [			;-- http request options (block!, optional)
 							;-- support 2 options for now
 			user-agent: string!
-			redirect?: true | false
+			redirect?: true | false ;-- TRUE by default
 		]
 		data				;-- data to be sent (string! binary!)
 	]
