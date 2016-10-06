@@ -8,13 +8,11 @@ The default behavior is to assume the post data should be considered as `applica
 
 	write url [
 		POST|GET			;-- http method: POST, GET (word!)
-		header [			;-- http header fields (block!,optional)
+		headers [			;-- http header fields (block!,optional)
 			name: value 	;-- name (any-word!), value (any-string!)
 			...
 		]
-		option [			;-- http request options (block!, optional)
-							;-- support 2 options for now
-			user-agent: string!
+		options [			;-- http request options (block!, optional)
 			redirect?: true | false ;-- TRUE by default
 		]
 		data				;-- data to be sent (string! binary!)
@@ -31,7 +29,6 @@ The default behavior is to assume the post data should be considered as `applica
 			Header-Test: "abc"
 		]
 		option [
-			user-agent: "Dark Secret Ninja/1.0"
 			redirect?: no
 		]
 		"test 123"
