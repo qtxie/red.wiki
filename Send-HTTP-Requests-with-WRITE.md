@@ -7,28 +7,43 @@ The default behavior is to assume the post data should be considered as `applica
 **Spec**
 
 	write url [
-		POST|GET			;-- http method: POST, GET (word!)
-		headers [			;-- http header fields (block!,optional)
+		POST | PUT | GET		;-- http method: POST, PUT and GET (word!)
+		headers [			;-- (optional) http header fields (block!)
 			name: value 	;-- name (any-word!), value (any-string!)
 			...
 		]
-		options [			;-- http request options (block!, optional)
+		options [			;-- (optional) http request options (block!)
 			redirect?: true | false ;-- TRUE by default
 		]
-		data				;-- data to be sent (string! binary!)
+		data				;-- (optional) data to be sent (string! binary!)
 	]
 
 **Example**
 
-	result: write http://httpbin.org/post [POST #{abcd1234}]
+	read http://httpbin.org/get                           ;-- GET request
 
-	result: write http://httpbin.org/post [
-		POST
-		header [
+	read/info http://httpbin.org/get [                    ;-- GET request with custom headers
+		GET
+		headers [
 			Content-type: "text/x-rebol"
 			Header-Test: "abc"
 		]
-		option [
+		options [
+			redirect?: no
+		]
+	]
+
+	write http://httpbin.org/post "test data"              ;-- POST request
+
+	write http://httpbin.org/post [POST #{abcd1234}]
+
+	write http://httpbin.org/post [
+		POST
+		headers [
+			Content-type: "text/x-rebol"
+			Header-Test: "abc"
+		]
+		options [
 			redirect?: no
 		]
 		"test 123"
