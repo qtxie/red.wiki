@@ -14,6 +14,7 @@ The default behavior for WRITE is to assume the post data should be considered a
 		]
 		options [					 ;-- (optional) http request options (block!)
 			redirect?: true | false  ;-- TRUE by default
+			timeout: value           ;-- set timeout: value (integer!)
 		]
 		data						 ;-- (optional) data to be sent (string! binary!)
 	]
