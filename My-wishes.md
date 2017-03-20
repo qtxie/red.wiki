@@ -1,1 +1,1 @@
-1. Incremental parser. [Detail](http://tech.pro/blog/1739/what-s-wrong-with-most-programming-language-compilers)
+1. Incremental parser. [Detail](https://www.reddit.com/r/programming/comments/1rfyzx/whats_wrong_with_the_most_programming_language/)
