@@ -41,6 +41,24 @@ The radial gradient will be painted from `focal point` to the edge of a circle d
 
 ![radial gradient](https://mdn.mozillademos.org/files/727/SVG_Radial_Grandient_Focus_Example.png)
 
+**Diamond Gradient**
+
+The diamond gradient will be painted from `focal point` to the edge of a rectangle defined by `upper` and `lower`. The `start color` will be painted in `focal point` and the `end color` will be painted in the edge of the circle.
+
+    pen/fill-pen diamond color-1 <offset> color-2 <offset> ... color-n <offset> <upper> <lower> <focal-pos> <spreadMethod>
+    
+    color-1 <offset> .. color-n <offset>: gradient stops. color-1 is the `start color`, color-n is the `end color`.
+
+    <upper>: upper corner of rectangle.
+    <lower>: lower corner of rectangle
+    Those two attributes define a rectangle where the gradient paints inside. If the attribute is not specified, 
+    the gradient will be paint in the center of the shape currently drawing.
+
+    <focal-pos>: focal point. If the attribute not be specified, it's assumed to be at the same place as the center point.
+
+    <spreadMethod>: pad, repeat, reflect
+    Note: currently 'pad' is same as 'repeat' for Windows platform (not supported by GDI+)
+
 **Pattern**
 
     pen/fill-pen pattern size <crop-start> <crop-end> <mode> [draw-commands]
