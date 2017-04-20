@@ -158,7 +158,7 @@ view [
     b: base 300x300 on-drawing [
         cmds: [text 0x0 'text-box]
 
-        box/text: "Hello 世界！aBc"
+        box/text: text
         box/font: ft
         box/styles: styles
         cmds/3: box
