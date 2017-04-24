@@ -94,6 +94,7 @@ The following styles are supported:
     | strike tuple! (color) lit-word! ('wave, 'double)                 ;@@ color and type are not supported yet
     | border tuple! (color) lit-word! ('dash, 'wave)                   ;@@ color and type are not supported yet
     | font-size integer!
+    | font-name string!
 ]
 ```
 
