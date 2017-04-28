@@ -92,7 +92,7 @@ The following styles are supported:
     | italic
     | underline tuple! (color)  lit-word! ('dash, 'double, 'triple)    ;@@ color and type are not supported yet
     | strike tuple! (color) lit-word! ('wave, 'double)                 ;@@ color and type are not supported yet
-    | border tuple! (color) lit-word! ('dash, 'wave)                   ;@@ color and type are not supported yet
+    | border tuple! (color) lit-word! ('dash, 'wave)                   ;@@ not implemented
     | font-size integer!
     | font-name string!
 ]
@@ -116,7 +116,7 @@ view [b: base 300x300 do [b/flags: [Direct2D] b/draw: compose [text 60x100 (txt-
 ### Example 4:
 Query text metrics from the text-box. 
 
-Note: must set the `text-box/target` and call `text-box/layout` before querying.
+Note: must call `text-box/layout` before querying.
 ```red
 ft: make font! [name: "Menlo" size: 12]
 txt-box: make text-box! [
