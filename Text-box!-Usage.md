@@ -75,7 +75,7 @@ view [b: base 300x300 do [b/flags: [Direct2D] b/draw: compose [text 60x100 (txt-
 ```
 
 ### Example 3:
-Set the styles of the text in text-box. `styles` is a block!.
+Set the styles of the text in text-box. `styles` is a block!. Styles can overlap and later styles have higher priority.
 ```red
 [
     start-pos length style1 style2 ...        ;-- range 1
