@@ -47,21 +47,21 @@ text-box!: object [
         "text width in pixel"
         return: [integer!]
     ][
-        system/view/platform/text-box-metrics self 0 3
+        ...
     ]
 
     height?: function [
         "text height in pixel"
         return: [integer!]
     ][
-        system/view/platform/text-box-metrics self 1 3
+        ...
     ]
 
     line-count?: function [
         "number of lines (> 1 if line wrapped)"
         return: [integer!]
     ][
-        system/view/platform/text-box-metrics self 0 4
+        ...
     ]
 ]
 ```
@@ -147,13 +147,12 @@ txt-box: make text-box! [
 view [
     b: base 300x300 do [b/options: [rich-text?: yes] b/draw: compose [text 60x100 (txt-box)]]
     button "Info" [
-        txt-box/target: b
         probe txt-box/offset? 3
         probe txt-box/offset? 11
         probe txt-box/index? 10x3
-        probe txt-box/line-height 5
-        probe txt-box/line-height 11
-        probe reduce [txt-box/height txt-box/width txt-box/line-count]
+        probe txt-box/line-height? 5
+        probe txt-box/line-height? 11
+        probe reduce [txt-box/height? txt-box/width? txt-box/line-count?]
     ]
 ]
 ```
@@ -181,7 +180,7 @@ view [
 
         loop 3 [
             system/view/platform/draw-face b cmds           ;-- drawing on face b
-            cmds/2/y: cmds/2/y + box/height
+            cmds/2/y: cmds/2/y + box/height?
             random box/text
         ]
     ] do [b/options: [rich-text?: yes] box/target: b] 
