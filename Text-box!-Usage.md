@@ -13,15 +13,12 @@ text-box!: object [
     spacing:    none                    ;-- line spacing (integer!)
     tabs:       none                    ;-- tab list (block!)
     styles:     none                    ;-- style list (block!), [start-pos length style1 style2 ...]
+    target:     none                    ;-- face!, image!, 
     state:      none                    ;-- OS handles
-    target:     none                    ;-- face!, image!, etc.
-    fixed?:     no                      ;-- fixed line height
 
-    ;-- below are read only properties
-    width:      none                    ;-- actual width of the text
-    height:     none                    ;-- actual height of the text
-    line-count: none                    ;-- number of lines in the text-box
-
+    ;;
+    ;; Query information from text box
+    ;;
     offset?: function [
         "Given a text position, returns the corresponding coordinate relative to the top-left of the layout box"
         pos     [integer!]
@@ -38,7 +35,7 @@ text-box!: object [
         ...
     ]
 
-    line-height: function [
+    line-height?: function [
         "Given a text position, returns the corresponding line's height"
         pos     [integer!]
         return: [integer!]
@@ -46,7 +43,26 @@ text-box!: object [
         ...
     ]
 
-    layout: func [][...]
+    width?: function [
+        "text width in pixel"
+        return: [integer!]
+    ][
+        system/view/platform/text-box-metrics self 0 3
+    ]
+
+    height?: function [
+        "text height in pixel"
+        return: [integer!]
+    ][
+        system/view/platform/text-box-metrics self 1 3
+    ]
+
+    line-count?: function [
+        "number of lines (> 1 if line wrapped)"
+        return: [integer!]
+    ][
+        system/view/platform/text-box-metrics self 0 4
+    ]
 ]
 ```
 
@@ -57,7 +73,7 @@ txt-box: make text-box! [
     text: "Hello 世界！aBc"
     font: ft
 ]
-view [b: base 300x300 do [b/flags: [Direct2D] b/draw: compose [text 60x100 (txt-box)]]]
+view [b: base 300x300 do [b/options: [rich-text?: yes] b/draw: compose [text 60x100 (txt-box)]]]
 ```
 
 ### Example 2:
@@ -71,7 +87,7 @@ txt-box: make text-box! [
     font: ft
     size: 100x300
 ]
-view [b: base 300x300 do [b/flags: [Direct2D] b/draw: compose [text 60x100 (txt-box)]]]
+view [b: base 300x300 do [b/options: [rich-text?: yes] b/draw: compose [text 60x100 (txt-box)]]]
 ```
 
 ### Example 3:
@@ -110,13 +126,12 @@ txt-box: make text-box! [
         10 3 backdrop 200.200.255 font-size 28 strike
     ]
 ]
-view [b: base 300x300 do [b/flags: [Direct2D] b/draw: compose [text 60x100 (txt-box)]]]
+view [b: base 300x300 do [b/options: [rich-text?: yes] b/draw: compose [text 60x100 (txt-box)]]]
 ```
 
 ### Example 4:
 Query text metrics from the text-box. 
 
-Note: must call `text-box/layout` before querying.
 ```red
 ft: make font! [name: "Menlo" size: 12]
 txt-box: make text-box! [
@@ -130,10 +145,9 @@ txt-box: make text-box! [
     ]
 ]
 view [
-    b: base 300x300 do [b/flags: [Direct2D] b/draw: compose [text 60x100 (txt-box)]]
+    b: base 300x300 do [b/options: [rich-text?: yes] b/draw: compose [text 60x100 (txt-box)]]
     button "Info" [
         txt-box/target: b
-        txt-box/layout
         probe txt-box/offset? 3
         probe txt-box/offset? 11
         probe txt-box/index? 10x3
@@ -166,11 +180,10 @@ view [
         ;; more code ...
 
         loop 3 [
-            box/layout
             system/view/platform/draw-face b cmds           ;-- drawing on face b
             cmds/2/y: cmds/2/y + box/height
             random box/text
         ]
-    ] do [b/flags: [Direct2D] box/target: b] 
+    ] do [b/options: [rich-text?: yes] box/target: b] 
 ]
 ```
