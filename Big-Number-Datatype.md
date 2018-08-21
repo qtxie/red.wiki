@@ -72,5 +72,8 @@ probe mold to-bignum [1011 2]
 make bignum! 11
 ```
 
-### Configuration
+### Config
 TBD
+* The maximum number of decimal places of the results of operations involving division.
+* The rounding mode.
+* The exponent value(s) at which `form` returns exponential notation.
