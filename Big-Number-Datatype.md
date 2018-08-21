@@ -73,7 +73,7 @@ make bignum! 11
 ```
 
 ### Config
-TBD
+TBD: find a good way to set the properties of the big number.
 * The maximum number of decimal places of the results of operations involving division.
 * The rounding mode.
 * The exponent value(s) at which `form` returns exponential notation.
