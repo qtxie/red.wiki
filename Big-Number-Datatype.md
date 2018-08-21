@@ -69,9 +69,14 @@ n: make bignum! "99e600"
 i: to-float n
 1.#INF
 ```
-* Convert to binary. Note that the fraction digits of a bignum value will be omit.
+* Convert to binary. Note that the fraction digits of a bignum value will be omitted.
 ```
 n: make bignum! 10000
+to-binary n
+#{2710}
+```
+```
+n: make bignum! 10000.123
 to-binary n
 #{2710}
 ```
