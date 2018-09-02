@@ -25,12 +25,16 @@ probe to-bignum 12.3
 ```
 and a base can be specified in a block.
 ```
-probe to-bignum [-123 10]
+probe to-bignum ["-123" 10]
 -123
 ```
 ```
-probe to-bignum [1011 2]
+probe to-bignum ["1011" 2]
 11
+```
+```
+probe to-bignum ["3E8" 16]
+1000
 ```
 Signed 0, signed Infinity and NaN are supported.
 ```
