@@ -55,7 +55,7 @@ device: query usb://
 ```
 A Sample:
 ```
-device: query usb://
+devices: query usb://
 == [
       [
          path: USB://ROOT_HUB30&VID8086&PID9DED&REV0030
@@ -117,4 +117,21 @@ device: query usb://
       ]
       ...
    ]
+
+;-- find the device we want
+find-device: func [usb-devices][
+    foreach dev usb-devices [
+        set [path name type vendor product sn children] extract/index dev 2 2
+        if all [
+            type = 'HID
+            vendor = 1209h
+            product = 53C1h
+        ][
+            return path
+        ]
+        if path: find-device children [return path]
+    ]
+]
+
+find-device devices
 ```
