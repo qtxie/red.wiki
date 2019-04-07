@@ -89,7 +89,7 @@ device: query usb://
                      product-id: 53C1h
                      serial-number: "1687DBC3F859CCFFC36D5F71"
                      devices: []
-                    ]
+                   ]
                    [
                      path: HID://VID_1209&PID_53C1&REV_0100&MI_01
                      name: TREZOR U2F Interface
