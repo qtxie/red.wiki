@@ -34,8 +34,87 @@ Get all the USB devices connect to to Host.
 ```
 device: query usb://
 == [
+      [  ;-- Device information block, usually this is Root Hub
+         path: Device Path
+         name: User friendly name
+         device-class: Device Class
+         vendor-id: Device Vendor ID
+         product-id: Device Product ID
+         serial-number: Serial Number
+         ;-- Hub: all the devices connected to it
+         ;-- Composite Device: all the interfaces. treat each interface as a device, just for convenience.
+         devices: [
+           [   ;-- Device information block
+             same as the Device information block
+           ]
+           ...
+         ]
+      ]
+      ...
+   ]
+```
+A Sample:
+```
+device: query usb://
+== [
       [
-         path: platform-specific device path
-         
-         
-
+         path: USB://ROOT_HUB30&VID8086&PID9DED&REV0030
+         name: USB Root Hub (USB3.0)
+         device-class: Hub
+         vendor-id: 8086h
+         product-id: 9DEDh
+         serial-number: 0
+         devices: [
+           [
+             path: USB://VID_2109&PID_2817&REV_03D3
+             name: Generic USB Hub
+             device-class: Hub
+             vendor-id: 2109h
+             product-id: 2817h
+             serial-number: 0
+             devices: [
+               [
+                 path: USB://VID_1209&PID_53C1&REV_0100
+                 name: USB Coomposite Device
+                 device-class: undefined      ;-- Define at interface level
+                 vendor-id: 1209h
+                 product-id: 53C1h
+                 serial-number: "1687DBC3F859CCFFC36D5F71"
+                 devices: [
+                   [
+                     path: HID://VID_1209&PID_53C1&REV_0100&MI_00
+                     name: TREZOR Interface
+                     device-class: undefined  ;-- Define at interface level
+                     vendor-id: 1209h
+                     product-id: 53C1h
+                     serial-number: "1687DBC3F859CCFFC36D5F71"
+                     devices: []
+                    ]
+                   [
+                     path: HID://VID_1209&PID_53C1&REV_0100&MI_01
+                     name: TREZOR U2F Interface
+                     device-class: HID
+                     vendor-id: 1209h
+                     product-id: 53C1h
+                     serial-number: "1687DBC3F859CCFFC36D5F71"
+                     devices: []
+                    ]
+                 ]
+               ]
+               [
+                 path: HID://VID_1BCF&PID_0005&REV_0014
+                 name: USB Optical Mouse
+                 device-class: HID
+                 vendor-id: 1BCFh
+                 product-id: 0005h
+                 serial-number: 0
+                 devices: []
+               ]
+             ]
+           ]
+           ...
+         ]
+      ]
+      ...
+   ]
+```
