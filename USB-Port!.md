@@ -133,5 +133,8 @@ find-device: func [usb-devices][
     ]
 ]
 
-find-device devices
+if path: find-device devices [
+    port: open path
+    insert port "hello world"
+]
 ```
