@@ -138,3 +138,20 @@ if path: find-device devices [
     insert port "hello world"
 ]
 ```
+Get all the USB devices with a particular idVendor/idProduct combination.
+```
+TBD
+```
+### Open a USB device
+TBD
+
+### Communicate with USB device
+TBD
+
+### Get USB Descriptors
+```
+reflect port 'device
+reflect port 'configuration
+reflect port 'interface
+reflect port 'endpoint
+```
