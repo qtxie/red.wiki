@@ -98,7 +98,7 @@ device: query usb://
                      product-id: 53C1h
                      serial-number: "1687DBC3F859CCFFC36D5F71"
                      devices: []
-                    ]
+                   ]
                  ]
                ]
                [
