@@ -54,6 +54,19 @@ device: query usb://
       ...
    ]
 ```
+
+_**TBD:**_ The format of the USB path is not decided yet. Here is a proposal:
+```
+USB://VID=xxxx&PID=xxxx&SN=xxxx&PORT=xx
+VID:  vendor id
+PID:  product id
+SN:   serial number
+PORT: port number (which port the device is connecting to) Should we use it?
+
+Use `VID`, `PID` and `SN` should be able to identify a device uniquely.
+Use `VID`, `PID` and `PORT` should be able to identify a device uniquely.
+```
+
 A Sample:
 ```
 devices: query usb://
