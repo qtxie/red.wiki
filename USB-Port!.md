@@ -287,6 +287,7 @@ copy dev
 ```
 
 * Config the device
+
 If the device has multiple configurations or multiple interfaces. You can change it:
 ```
 dev/state/configuration: 1
