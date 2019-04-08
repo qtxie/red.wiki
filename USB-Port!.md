@@ -281,7 +281,7 @@ dev: open USB://VID_1209&PID_53C1
 insert dev "Hello world"
 insert dev #{1234abcd}
 ```
-* Read data to the USB device
+* Read data from the USB device
 ```
 copy dev
 ```
