@@ -292,7 +292,7 @@ If the device has multiple configurations or multiple interfaces. You can change
 ```
 dev/state/configuration: 1
 dev/state/interface: 1
-``
+```
 
 Change the transfer type and endpoint is also allowed:
 ```
