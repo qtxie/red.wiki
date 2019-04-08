@@ -312,17 +312,17 @@ A sample:
 ```
 reflect dev 'device
 == [
-    USB-Version:         0x0210
-    DeviceClass:         0x00
-    DeviceSubClass:      0x00
-    DeviceProtocol:      0x00
-    MaxPacketSize:       0x40 (64)
-    Vendor:              0x1209
-    Product:             0x53C1
-    Device:              0x0100
-    Manufacturer:        0x01 ("SatoshiLabs")
-    Product:             0x02 ("TREZOR")
-    SerialNumber:        0x03 ("1687DBC3F859CCFFC36D5F71")
-    NumConfigurations:   0x01
+    USBVersion:         2.10
+    DeviceClass:         0
+    DeviceSubClass:      0
+    DeviceProtocol:      0
+    MaxPacketSize:       64
+    Vendor:              1209h
+    Product:             53C1h
+    ProductVersion:      1.0
+    Manufacturer:        "SatoshiLabs"   ;-- Original value: 0x01, We read the string form String descriptor 1
+    Product:             "TREZOR"        ;-- Original value: 0x02
+    SerialNumber:        "1687DBC3F859CCFFC36D5F71"
+    NumConfigurations:   1
 ]
 ```
