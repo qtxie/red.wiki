@@ -16,6 +16,7 @@ A Universal Serial Bus (USB) device defines its capabilities and features throug
 * A configuration can have one or more USB interfaces that define the functionality of the device.
 * Each interface contains one or more endpoints, which are used to transfer data to and from the device. In addition, the interface contains alternate settings that define the bandwidth requirements of the function associated with the interface.
 * An endpoint is a buffer on a USB device. The host can send and receive data to or from that buffer. 
+* Devices which have multiple interfaces are referred to as Composite Devices.
 
 A USB device provides information about itself in data structures called USB descriptors. The most commonly used descriptors include:
 
@@ -30,14 +31,14 @@ A USB device provides information about itself in data structures called USB des
 A USB device is represented as a USB port! in Red. You can perform standard USB operations (such as configuring the device, sending control requests, and transferring data to or from the device) on it.
 
 ### Enumerate Devices
-Get all the USB devices connect to to Host.
+* Get all the USB devices connect to to Host.
 ```
 device: query usb://
 == [
       [  ;-- Device information block, usually this is Root Hub
          path: Device Path
          name: User friendly name
-         device-class: Device Class
+         class: Class defined in Device descriptor or Interface descriptor
          vendor-id: Device Vendor ID
          product-id: Device Product ID
          serial-number: Serial Number
@@ -60,7 +61,7 @@ devices: query usb://
       [
          path: USB://ROOT_HUB30&VID8086&PID9DED&REV0030
          name: USB Root Hub (USB3.0)
-         device-class: Hub
+         class: Hub
          vendor-id: 8086h
          product-id: 9DEDh
          serial-number: 0
@@ -68,7 +69,7 @@ devices: query usb://
            [
              path: USB://VID_2109&PID_2817&REV_03D3
              name: Generic USB Hub
-             device-class: Hub
+             class: Hub
              vendor-id: 2109h
              product-id: 2817h
              serial-number: 0
@@ -76,15 +77,15 @@ devices: query usb://
                [
                  path: USB://VID_1209&PID_53C1&REV_0100
                  name: USB Coomposite Device
-                 device-class: undefined      ;-- Define at interface level
+                 class: undefined      ;-- 0x00, Define at interface level
                  vendor-id: 1209h
                  product-id: 53C1h
                  serial-number: "1687DBC3F859CCFFC36D5F71"
                  devices: [
                    [
-                     path: HID://VID_1209&PID_53C1&REV_0100&MI_00
+                     path: USB://VID_1209&PID_53C1&REV_0100&MI_00
                      name: TREZOR Interface
-                     device-class: undefined  ;-- Define at interface level
+                     class: vendor     ;-- 0xFF
                      vendor-id: 1209h
                      product-id: 53C1h
                      serial-number: "1687DBC3F859CCFFC36D5F71"
@@ -93,7 +94,7 @@ devices: query usb://
                    [
                      path: HID://VID_1209&PID_53C1&REV_0100&MI_01
                      name: TREZOR U2F Interface
-                     device-class: HID
+                     class: HID
                      vendor-id: 1209h
                      product-id: 53C1h
                      serial-number: "1687DBC3F859CCFFC36D5F71"
@@ -104,7 +105,7 @@ devices: query usb://
                [
                  path: HID://VID_1BCF&PID_0005&REV_0014
                  name: USB Optical Mouse
-                 device-class: HID
+                 class: HID
                  vendor-id: 1BCFh
                  product-id: 0005h
                  serial-number: 0
@@ -138,20 +139,189 @@ if path: find-device devices [
     insert port "hello world"
 ]
 ```
-Get all the USB devices with a particular idVendor/idProduct combination.
+* Get all the USB devices with a particular idVendor/idProduct combination. It will filter the result returns from `query usb://`. Just a convenience query.
 ```
-TBD
+query usb://VID_XXXX&PID_XXXX
+```
+A Sample:
+```
+devices: query usb://VID_1209&PID_53C1
+== [
+      [
+         path: USB://VID_1209&PID_53C1&REV_0100
+         name: USB Coomposite Device
+         class: undefined      ;-- Define at interface level
+         vendor-id: 1209h
+         product-id: 53C1h
+         serial-number: "1687DBC3F859CCFFC36D5F71"
+         devices: [
+           [
+              path: USB://VID_1209&PID_53C1&REV_0100&MI_00
+              name: TREZOR Interface
+              class: vendor
+              vendor-id: 1209h
+              product-id: 53C1h
+              serial-number: "1687DBC3F859CCFFC36D5F71"
+              devices: []
+            ]
+            [
+               path: HID://VID_1209&PID_53C1&REV_0100&MI_01
+               name: TREZOR U2F Interface
+               class: HID
+               vendor-id: 1209h
+               product-id: 53C1h
+               serial-number: "1687DBC3F859CCFFC36D5F71"
+               devices: []
+             ]
+         ]
+      ]
+   ]
 ```
 ### Open a USB device
-TBD
+You can open a USB device directly by using a USB path. This method is intended for those scenarios where you are doing a quick test - it allows you to avoid calling `query usb://` and worrying about filtering the list. If cannot find the device, will return NONE.
+
+_NOTE_ This function has limitations: if multiple devices have the same IDs it will only give you the first one. 
+```
+open USB://VID_1209&PID_53C1&REV_0100
+```
+A sample:
+```
+open USB://VID_1209&PID_53C1
+== make port! [
+    spec: make object! [
+        scheme: 'usb
+        user-info: none
+        host: "VID_1209&PID_53C1"
+        port: none
+        path: none
+        target: none
+        query: none
+        fragment: none
+        ref: USB://VID_1209&PID_53C1
+    ]
+    scheme: make object! [
+        open: func [port [port!]][...]
+        insert: func [
+            port [port!]
+            data [binary! string!]
+        ][...]
+        copy: func [port [port!]][...]
+        close: func [port [port!]][...]
+    ]
+    actor: none
+    awake: none
+    state: make object! [
+        state: 'init
+        sub: none
+        error: none
+        closed?: false
+        info: none
+        configuration: 0
+        interface: 0
+        transfer-type: 'INTERRUPT
+        endpoint: 1
+        iso-packets: 0    ;-- Number of isochronous packets. For isochronous transfers only
+        ;-- TBD, add more if needed
+    ]
+    data: none
+]
+```
+If it's a composite device, you can also open it with a specified interface. If cannot find the device, will return NONE.
+If find the device, but no such interface, will still return the a USB port! of this device.
+```
+open HID://VID_1209&PID_53C1&REV_0100&MI_01
+```
 
 ### Communicate with USB device
-TBD
+* Open a USB device
+```
+dev: open USB://VID_1209&PID_53C1
+== make port! [
+    spec: make object! [
+        scheme: 'usb
+        user-info: none
+        host: "VID_1209&PID_53C1"
+        port: none
+        path: none
+        target: none
+        query: none
+        fragment: none
+        ref: USB://VID_1209&PID_53C1
+    ]
+    scheme: make object! [
+        open: func [port [port!]][...]
+        insert: func [
+            port [port!]
+            data [binary! string!]
+        ][...]
+        copy: func [port [port!]][...]
+        close: func [port [port!]][...]
+    ]
+    actor: none
+    awake: none
+    state: make object! [
+        state: 'init
+        sub: none
+        error: none
+        closed?: false
+        info: none
+        configuration: 0
+        interface: 0
+        transfer-type: 'INTERRUPT
+        endpoint: 1
+        iso-packets: 0    ;-- Number of isochronous packets. For isochronous transfers only
+        ;-- TBD, add more if needed
+    ]
+    data: none
+]
+```
+
+* Write data to the USB device
+```
+insert dev "Hello world"
+insert dev #{1234abcd}
+```
+* Read data to the USB device
+```
+copy dev
+```
+
+* Config the device
+If the device has multiple configurations or multiple interfaces. You can change it:
+```
+dev/state/configuration: 1
+dev/state/interface: 1
+``
+
+Change the transfer type and endpoint is also allowed:
+```
+dev/state/transfer-type: 'BULK
+dev/state/interface: 2
+```
 
 ### Get USB Descriptors
+You can get all the descriptors by using `reflect` on the USB port!.
 ```
 reflect port 'device
 reflect port 'configuration
 reflect port 'interface
 reflect port 'endpoint
+```
+A sample:
+```
+reflect dev 'device
+== [
+    USB-Version:         0x0210
+    DeviceClass:         0x00
+    DeviceSubClass:      0x00
+    DeviceProtocol:      0x00
+    MaxPacketSize:       0x40 (64)
+    Vendor:              0x1209
+    Product:             0x53C1
+    Device:              0x0100
+    Manufacturer:        0x01 ("SatoshiLabs")
+    Product:             0x02 ("TREZOR")
+    SerialNumber:        0x03 ("1687DBC3F859CCFFC36D5F71")
+    NumConfigurations:   0x01
+]
 ```
