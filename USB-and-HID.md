@@ -334,7 +334,6 @@ device: query HID://
 == [
       [  ;-- Device information block
          name: User friendly name
-         class: Class defined in Device descriptor or Interface descriptor
          vendor-id: Device Vendor ID
          product-id: Device Product ID
          serial-number: Serial Number
