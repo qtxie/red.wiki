@@ -36,7 +36,7 @@ A USB device is represented as a USB port! in Red. You can perform standard USB 
 device: query usb://
 == [
       [  ;-- Device information block, usually this is Root Hub
-         path: Device Path
+         path: Platform-specific device path
          name: User friendly name
          class: Class defined in Device descriptor or Interface descriptor
          vendor-id: Device Vendor ID
@@ -55,24 +55,12 @@ device: query usb://
    ]
 ```
 
-_**TBD:**_ The format of the USB path is not decided yet. Here is a proposal:
-```
-USB://VID=xxxx&PID=xxxx&SN=xxxx&PORT=xx
-VID:  vendor id
-PID:  product id
-SN:   serial number
-PORT: port number (which port the device is connecting to) Should we use it?
-
-Use `VID`, `PID` and `SN` should be able to identify a device uniquely.
-Use `VID`, `PID` and `PORT` should be able to identify a device uniquely.
-```
-
 A Sample:
 ```
 devices: query usb://
 == [
       [
-         path: USB://ROOT_HUB30&VID8086&PID9DED&REV0030
+         path: USB\ROOT_HUB30&VID8086&PID9DED&REV0030
          name: USB Root Hub (USB3.0)
          class: Hub
          vendor-id: 8086h
@@ -80,7 +68,7 @@ devices: query usb://
          serial-number: 0
          devices: [
            [
-             path: USB://VID_2109&PID_2817&REV_03D3
+             path: USB\VID_2109&PID_2817&REV_03D3
              name: Generic USB Hub
              class: Hub
              vendor-id: 2109h
@@ -88,7 +76,7 @@ devices: query usb://
              serial-number: 0
              devices: [
                [
-                 path: USB://VID_1209&PID_53C1&REV_0100
+                 path: USB\VID_1209&PID_53C1&REV_0100
                  name: USB Coomposite Device
                  class: undefined      ;-- 0x00, Define at interface level
                  vendor-id: 1209h
@@ -96,7 +84,7 @@ devices: query usb://
                  serial-number: "1687DBC3F859CCFFC36D5F71"
                  devices: [
                    [
-                     path: USB://VID_1209&PID_53C1&REV_0100&MI_00
+                     path: USB\VID_1209&PID_53C1&REV_0100&MI_00
                      name: TREZOR Interface
                      class: vendor     ;-- 0xFF
                      vendor-id: 1209h
@@ -105,7 +93,7 @@ devices: query usb://
                      devices: []
                    ]
                    [
-                     path: HID://VID_1209&PID_53C1&REV_0100&MI_01
+                     path: HID\VID_1209&PID_53C1&REV_0100&MI_01
                      name: TREZOR U2F Interface
                      class: HID
                      vendor-id: 1209h
@@ -116,7 +104,7 @@ devices: query usb://
                  ]
                ]
                [
-                 path: HID://VID_1BCF&PID_0005&REV_0014
+                 path: HID\VID_1BCF&PID_0005&REV_0014
                  name: USB Optical Mouse
                  class: HID
                  vendor-id: 1BCFh
@@ -152,114 +140,93 @@ if path: find-device devices [
     insert port "hello world"
 ]
 ```
-* Get all the USB devices with a particular idVendor/idProduct combination. It will filter the result returns from `query usb://`. Just a convenience query.
-```
-query usb://VID_XXXX&PID_XXXX
-```
-A Sample:
-```
-devices: query usb://VID_1209&PID_53C1
-== [
-      [
-         path: USB://VID_1209&PID_53C1&REV_0100
-         name: USB Coomposite Device
-         class: undefined      ;-- Define at interface level
-         vendor-id: 1209h
-         product-id: 53C1h
-         serial-number: "1687DBC3F859CCFFC36D5F71"
-         devices: [
-           [
-              path: USB://VID_1209&PID_53C1&REV_0100&MI_00
-              name: TREZOR Interface
-              class: vendor
-              vendor-id: 1209h
-              product-id: 53C1h
-              serial-number: "1687DBC3F859CCFFC36D5F71"
-              devices: []
-            ]
-            [
-               path: HID://VID_1209&PID_53C1&REV_0100&MI_01
-               name: TREZOR U2F Interface
-               class: HID
-               vendor-id: 1209h
-               product-id: 53C1h
-               serial-number: "1687DBC3F859CCFFC36D5F71"
-               devices: []
-             ]
-         ]
-      ]
-   ]
-```
-### Open a USB device
-You can open a USB device directly by using a USB path. This method is intended for those scenarios where you are doing a quick test - it allows you to avoid calling `query usb://` and worrying about filtering the list. If cannot find the device, will return NONE.
 
-_NOTE_ This function has limitations: if multiple devices have the same IDs it will only give you the first one. 
+### Open USB devices
+You can `open` USB devices directly by using a USB URL! or the USB path be determined by calling `query`.
 ```
-open USB://VID_1209&PID_53C1&REV_0100
+open USB://XXXXXXXXXXX
 ```
+The `open` action always returns a block. It would be an empty block if no devices be found, or a block of USB port!s.
+
+The format of the USB URL! is not decided yet. Here is a proposal:
+
+The key and value are separated by `=`. The key-value pairs are separated by `&`.
+```
+USB://VID=xxxx&PID=xxxx&SN=xxxx&PORT=xx&MI=xx&CONFIG=xx
+
+Keys are supported:
+VID:    vendor id (integer!, mandatory)
+PID:    product id (integer!, mandatory)
+SN:     serial number (string!, optional)
+PORT:   port number (integer!, optional) (which port the device is connecting to, can we use it?)
+MI:     manufacturing interface (integer!, optional) For composite device, specify the interface. 
+CONFIG: configuration (integer!, optional)
+
+Use `VID`, `PID` and `SN` should be able to identify a device uniquely.
+Use `VID`, `PID` and `PORT` should be able to identify a device uniquely.
+```
+
 A sample:
 ```
-open USB://VID_1209&PID_53C1
-== make port! [
-    spec: make object! [
-        scheme: 'usb
-        user-info: none
-        host: "VID_1209&PID_53C1"
-        port: none
-        path: none
-        target: none
-        query: none
-        fragment: none
-        ref: USB://VID_1209&PID_53C1
+open USB://VID=1209&PID=53C1
+== [
+    make port! [
+        spec: make object! [
+            scheme: 'usb
+            user-info: none
+            host: "VID=1209&PID=53C1"
+            port: none
+            path: none
+            target: none
+            query: none
+            fragment: none
+            ref: USB://VID=1209&PID=53C1
+        ]
+        scheme: make object! [
+            open: func [port [port!]][...]
+            insert: func [
+                port [port!]
+                data [binary! string!]
+            ][...]
+            copy: func [port [port!]][...]
+            close: func [port [port!]][...]
+        ]
+        actor: none
+        awake: none
+        state: make object! [
+            state: 'init
+            sub: none
+            error: none
+            closed?: false
+            info: none
+            configuration: 0
+            interface: 0
+            transfer-type: 'INTERRUPT
+            endpoint: 1
+            iso-packets: 0    ;-- Number of isochronous packets. For isochronous transfers only
+            ;-- TBD, add more if needed
+        ]
+        data: none
     ]
-    scheme: make object! [
-        open: func [port [port!]][...]
-        insert: func [
-            port [port!]
-            data [binary! string!]
-        ][...]
-        copy: func [port [port!]][...]
-        close: func [port [port!]][...]
-    ]
-    actor: none
-    awake: none
-    state: make object! [
-        state: 'init
-        sub: none
-        error: none
-        closed?: false
-        info: none
-        configuration: 0
-        interface: 0
-        transfer-type: 'INTERRUPT
-        endpoint: 1
-        iso-packets: 0    ;-- Number of isochronous packets. For isochronous transfers only
-        ;-- TBD, add more if needed
-    ]
-    data: none
 ]
 ```
-If it's a composite device, you can also open it with a specified interface. If cannot find the device, will return NONE.
-If find the device, but no such interface, will still return the a USB port! of this device.
-```
-open HID://VID_1209&PID_53C1&REV_0100&MI_01
-```
+
 
 ### Communicate with USB device
 * Open a USB device
 ```
-dev: open USB://VID_1209&PID_53C1
+dev: open USB://VID=1209&PID=53C1
 == make port! [
     spec: make object! [
         scheme: 'usb
         user-info: none
-        host: "VID_1209&PID_53C1"
+        host: "VID=1209&PID=53C1"
         port: none
         path: none
         target: none
         query: none
         fragment: none
-        ref: USB://VID_1209&PID_53C1
+        ref: USB://VID=1209&PID=53C1
     ]
     scheme: make object! [
         open: func [port [port!]][...]
@@ -306,6 +273,8 @@ If the device has multiple configurations or multiple interfaces. You can change
 dev/state/configuration: 1
 dev/state/interface: 1
 ```
+**NOTE:** When changing the interface, Red will try to detect the class of the interface and take care of it if possible.
+For example, A USB device has two interfaces. One is vendor specific class, another one is usbHID class. When switch from the vendor specific interface to usbHID interface, Red will use HID protocol to perform I/O operations automatically. 
 
 Change the transfer type and endpoint is also allowed:
 ```
