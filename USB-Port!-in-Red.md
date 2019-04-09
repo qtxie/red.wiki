@@ -32,7 +32,7 @@ A USB device is represented as a USB port! in Red. You can perform standard USB 
 
 ### Enumerate Devices
 * Get all the USB devices connect to to Host.
-Use `query usb://`, this will give you the one or more USB trees (usually one) in blocks.
+Use `query usb://`, this will give you one or more USB trees (usually one) in blocks.
 ```
 device: query usb://
 == [
@@ -212,11 +212,10 @@ open USB://VID=1209&PID=53C1
 ]
 ```
 
-
 ### Communicate with USB device
 * Open a USB device
 ```
-dev: open USB://VID=1209&PID=53C1
+dev: first open USB://VID=1209&PID=53C1
 == make port! [
     spec: make object! [
         scheme: 'usb
