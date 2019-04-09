@@ -37,7 +37,6 @@ Use `query usb://`, this will give you one or more USB trees (usually one) in bl
 device: query usb://
 == [
       [  ;-- Device information block, usually this is Root Hub
-         path: Platform-specific device path
          name: User friendly name
          class: Class defined in Device descriptor or Interface descriptor
          vendor-id: Device Vendor ID
@@ -51,6 +50,7 @@ device: query usb://
            ]
            ...
          ]
+         handle: Native handle! of the device, can be used to open the device
       ]
       ...
    ]
@@ -61,7 +61,6 @@ A Sample:
 devices: query usb://
 == [
       [
-         path: USB\ROOT_HUB30&VID8086&PID9DED&REV0030
          name: USB Root Hub (USB3.0)
          class: Hub
          vendor-id: 8086h
@@ -69,7 +68,6 @@ devices: query usb://
          serial-number: 0
          devices: [
            [
-             path: USB\VID_2109&PID_2817&REV_03D3
              name: Generic USB Hub
              class: Hub
              vendor-id: 2109h
@@ -77,7 +75,6 @@ devices: query usb://
              serial-number: 0
              devices: [
                [
-                 path: USB\VID_1209&PID_53C1&REV_0100
                  name: USB Coomposite Device
                  class: undefined      ;-- 0x00, Define at interface level
                  vendor-id: 1209h
@@ -85,38 +82,41 @@ devices: query usb://
                  serial-number: "1687DBC3F859CCFFC36D5F71"
                  devices: [
                    [
-                     path: USB\VID_1209&PID_53C1&REV_0100&MI_00
                      name: TREZOR Interface
                      class: vendor     ;-- 0xFF
                      vendor-id: 1209h
                      product-id: 53C1h
                      serial-number: "1687DBC3F859CCFFC36D5F71"
                      devices: []
+                     handle: handle!
                    ]
                    [
-                     path: HID\VID_1209&PID_53C1&REV_0100&MI_01
                      name: TREZOR U2F Interface
                      class: HID
                      vendor-id: 1209h
                      product-id: 53C1h
                      serial-number: "1687DBC3F859CCFFC36D5F71"
                      devices: []
+                     handle: handle!
                    ]
                  ]
+                 handle: handle!
                ]
                [
-                 path: HID\VID_1BCF&PID_0005&REV_0014
                  name: USB Optical Mouse
                  class: HID
                  vendor-id: 1BCFh
                  product-id: 0005h
                  serial-number: 0
                  devices: []
+                 handle: handle!
                ]
              ]
+             handle: handle!
            ]
            ...
          ]
+         handle: handle!
       ]
       ...
    ]
@@ -124,26 +124,26 @@ devices: query usb://
 ;-- find the device we want
 find-device: func [usb-devices][
     foreach dev usb-devices [
-        set [path name type vendor product sn children] extract/index dev 2 2
+        set [name type vendor product sn children handle] extract/index dev 2 2
         if all [
             type = 'HID
             vendor = 1209h
             product = 53C1h
         ][
-            return path
+            return handle
         ]
-        if path: find-device children [return path]
+        if handle: find-device children [return handle]
     ]
 ]
 
-if path: find-device devices [
-    port: open path
+if handle: find-device devices [
+    port: open handle
     insert port "hello world"
 ]
 ```
 
 ### Open USB devices
-You can `open` USB devices directly by using a USB URL! or the USB path be determined by calling `query`.
+You can `open` USB devices directly by using a USB URL! or the USB handle! in the device information returned by `query`.
 ```
 open USB://XXXXXXXXXXX
 ```
