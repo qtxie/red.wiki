@@ -31,12 +31,12 @@ A USB device provides information about itself in data structures called USB des
 A USB device is represented as a USB port! in Red. You can perform standard USB operations (such as configuring the device, sending control requests, and transferring data to or from the device) on it.
 
 ### Enumerate Devices
-* Get all the USB devices connect to to Host.
-Use `query usb://`, this will give you one or more USB trees (usually one) in blocks.
+Get all the USB devices connect to to Host.
+Use `query usb://`, this will give you one or more USB trees (usually one) in a block.
 ```
 device: query usb://
 == [
-      [  ;-- Device information block, usually this is Root Hub
+      [  ;-- Device information block
          name: User friendly name
          class: Class defined in Device descriptor or Interface descriptor
          vendor-id: Device Vendor ID
@@ -247,8 +247,8 @@ dev: first open USB://VID=1209&PID=53C1
         info: none
         configuration: 0
         interface: 0
-        transfer-type: 'INTERRUPT
         endpoint: 1
+        transfer-type: 'INTERRUPT
         iso-packets: 0    ;-- Number of isochronous packets. For isochronous transfers only
         ;-- TBD, add more if needed
     ]
