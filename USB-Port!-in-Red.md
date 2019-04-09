@@ -32,6 +32,7 @@ A USB device is represented as a USB port! in Red. You can perform standard USB 
 
 ### Enumerate Devices
 * Get all the USB devices connect to to Host.
+Use `query usb://`, this will give you the one or more USB trees (usually one) in blocks.
 ```
 device: query usb://
 == [
