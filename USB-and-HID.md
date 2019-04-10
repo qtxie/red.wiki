@@ -2,6 +2,8 @@
 * http://microchipdeveloper.com/usb:what-is-usb
 * http://microchipdeveloper.com/usb:how-it-works
 * https://docs.microsoft.com/en-us/windows-hardware/drivers/usbcon/usb-concepts-for-all-developers
+* https://docs.microsoft.com/en-us/windows-hardware/drivers/hid/introduction-to-hid-concepts
+* https://docs.microsoft.com/en-us/windows-hardware/design/component-guidelines/pen-sample-report-descriptors
 
 **_TL;DR_**
 
@@ -350,3 +352,7 @@ Just use `HID` instead of `USB`.
 ```
 open HID://XXXXXXXXXXX
 ```
+
+### Tools
+You can use this tool to check all the USB descriptors and HID Report descriptor.
+https://www.hhdsoftware.com/device-monitoring-studio
