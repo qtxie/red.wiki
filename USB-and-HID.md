@@ -56,15 +56,6 @@ A Sample:
 devices: query usb://
 == [
         [
-            name: USB Coomposite Device
-            class: undefined      ;-- 0x00, Define at interface level
-            vendor-id: 1209h
-            product-id: 53C1h
-            serial-number: "1687DBC3F859CCFFC36D5F71"
-            usage-page: 0
-            handle: handle!
-        ]
-        [
             name: TREZOR Interface
             class: vendor     ;-- 0xFF
             vendor-id: 1209h
