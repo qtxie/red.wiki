@@ -34,26 +34,18 @@ A USB device is represented as a USB port! in Red. You can perform standard USB 
 
 ### Enumerate Devices
 Get all the USB devices connect to to Host.
-Use `query usb://`, this will give you one or more USB trees (usually one) in a block.
+Use `query usb://`, this will give you a block of USB devices information. Each interface is treated as a logical device.
 ```
 device: query usb://
 == [
       [  ;-- Device information block
-         name: User friendly name
-         class: Class defined in Device descriptor or Interface descriptor
-         vendor-id: Device Vendor ID
-         product-id: Device Product ID
-         serial-number: Serial Number
-         usage-page: Usage Page (HID only)
-         ;-- Hub: all the devices connected to it
-         ;-- Composite Device: all the interfaces. treat each interface as a device, just for convenience.
-         devices: [
-           [   ;-- Device information block
-             same as the Device information block
-           ]
-           ...
-         ]
-         handle: Native handle! of the device, can be used to open the device
+         name: User friendly name (string!)
+         class: Class defined in Device descriptor or Interface descriptor (word!)
+         vendor-id: Device Vendor ID (integer!)
+         product-id: Device Product ID (integer!)
+         serial-number: Serial Number (string!)
+         usage-page: Usage Page (HID only) (integer!)
+         handle: Native handle! of the device, can be used to open the device (handle!)
       ]
       ...
    ]
@@ -63,92 +55,44 @@ A Sample:
 ```
 devices: query usb://
 == [
-      [
-         name: USB Root Hub (USB3.0)
-         class: Hub
-         vendor-id: 8086h
-         product-id: 9DEDh
-         serial-number: 0
-         usage-page: 0
-         devices: [
-           [
-             name: Generic USB Hub
-             class: Hub
-             vendor-id: 2109h
-             product-id: 2817h
-             serial-number: 0
-             usage-page: 0
-             devices: [
-               [
-                 name: USB Coomposite Device
-                 class: undefined      ;-- 0x00, Define at interface level
-                 vendor-id: 1209h
-                 product-id: 53C1h
-                 serial-number: "1687DBC3F859CCFFC36D5F71"
-                 usage-page: 0
-                 devices: [
-                   [
-                     name: TREZOR Interface
-                     class: vendor     ;-- 0xFF
-                     vendor-id: 1209h
-                     product-id: 53C1h
-                     serial-number: "1687DBC3F859CCFFC36D5F71"
-                     usage-page: 0
-                     devices: []
-                     handle: handle!
-                   ]
-                   [
-                     name: TREZOR U2F Interface
-                     class: HID
-                     vendor-id: 1209h
-                     product-id: 53C1h
-                     serial-number: "1687DBC3F859CCFFC36D5F71"
-                     usage-page: 61904       ;-- F1D0
-                     devices: []
-                     handle: handle!
-                   ]
-                 ]
-                 handle: handle!
-               ]
-               [
-                 name: USB Optical Mouse
-                 class: HID
-                 vendor-id: 1BCFh
-                 product-id: 0005h
-                 serial-number: 0
-                 usage-page: 1   ;-- Generic Desktop Controls
-                 devices: []
-                 handle: handle!
-               ]
-             ]
-             handle: handle!
-           ]
-           ...
-         ]
-         handle: handle!
-      ]
-      ...
-   ]
-
-;-- find the device we want
-find-device: function [usb-devices][
-    foreach dev usb-devices [
-        set [name type vendor product] extract/index dev 2 2
-        if all [
-            type = 'HID
-            vendor = 1209h
-            product = 53C1h
-        ][
-            return dev/handle
+        [
+            name: USB Coomposite Device
+            class: undefined      ;-- 0x00, Define at interface level
+            vendor-id: 1209h
+            product-id: 53C1h
+            serial-number: "1687DBC3F859CCFFC36D5F71"
+            usage-page: 0
+            handle: handle!
         ]
-        if handle: find-device dev/devices [return handle]
-    ]
-]
-
-if handle: find-device devices [
-    port: open handle
-    insert port "hello world"
-]
+        [
+            name: TREZOR Interface
+            class: vendor     ;-- 0xFF
+            vendor-id: 1209h
+            product-id: 53C1h
+            serial-number: "1687DBC3F859CCFFC36D5F71"
+            usage-page: 0
+            handle: handle!
+        ]
+        [
+             name: TREZOR U2F Interface
+             class: HID
+             vendor-id: 1209h
+             product-id: 53C1h
+             serial-number: "1687DBC3F859CCFFC36D5F71"
+             usage-page: 61904       ;-- F1D0
+             handle: handle!
+        ]
+        [
+             name: USB Optical Mouse
+             class: HID
+             vendor-id: 1BCFh
+             product-id: 0005h
+             serial-number: 0
+             usage-page: 1   ;-- Generic Desktop Controls
+             handle: handle!
+        ]
+        ...
+   ]
 ```
 
 ### Open USB devices
