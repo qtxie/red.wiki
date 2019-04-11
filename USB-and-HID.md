@@ -297,6 +297,12 @@ Just use `HID` instead of `USB`.
 open HID://XXXXXXXXXXX
 ```
 
+### Supported platforms
+
+Microsoft Windows (Windows 7 and later)
+Linux
+macOS (10.11 and later)
+
 ### Tools
 You can use this tool to check all the USB descriptors and HID Report descriptor.
 https://www.hhdsoftware.com/device-monitoring-studio
