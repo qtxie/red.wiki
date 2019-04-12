@@ -259,8 +259,6 @@ reflect dev 'device
 
 reflect dev 'HID
 == [
-    Length: 9 
-    DescriptorType: 33   ;-- HID_HID_DESCRIPTOR_TYPE
     HIDVersion: 1.10 
     Country: 0           ;-- NotDefined
     NumDescriptors: 1
