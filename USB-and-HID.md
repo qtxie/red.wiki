@@ -39,13 +39,13 @@ Use `query usb://`, this will give you a block of USB devices information. Each 
 device: query usb://
 == [
       [  ;-- Device information block
-         name: User friendly name (string!)
-         class: Class defined in Device descriptor or Interface descriptor (word!)
-         vendor-id: Device Vendor ID (integer!)
-         product-id: Device Product ID (integer!)
+         name:          User friendly name (string!)
+         class:         Class defined in Device descriptor or Interface descriptor (word!)
+         vendor-id:     Device Vendor ID (integer!)
+         product-id:    Device Product ID (integer!)
          serial-number: Serial Number (string!)
-         usage-page: Usage Page (HID only) (integer!)
-         handle: Native handle! of the device, can be used to open the device (handle!)
+         usage-page:    Usage Page (HID only) (integer!)
+         handle:        Native handle! of the device, can be used to open the device (handle!)
       ]
       ...
    ]
@@ -57,7 +57,7 @@ devices: query usb://
 == [
         [
             name: TREZOR Interface
-            class: vendor     ;-- 0xFF
+            class: vendor            ;-- 0xFF
             vendor-id: 1209h
             product-id: 53C1h
             serial-number: "1687DBC3F859CCFFC36D5F71"
@@ -79,7 +79,7 @@ devices: query usb://
              vendor-id: 1BCFh
              product-id: 0005h
              serial-number: 0
-             usage-page: 1   ;-- Generic Desktop Controls
+             usage-page: 1           ;-- Generic Desktop Controls
              handle: handle!
         ]
         ...
@@ -260,11 +260,11 @@ reflect dev 'device
 reflect dev 'HID
 == [
     Length: 9 
-    DescriptorType: 33  ;-- HID_HID_DESCRIPTOR_TYPE
+    DescriptorType: 33   ;-- HID_HID_DESCRIPTOR_TYPE
     HIDVersion: 1.10 
-    Country: 0          ;-- NotDefined
+    Country: 0           ;-- NotDefined
     NumDescriptors: 1
-    DescriptorType: 34  ;-- HID REPORT descriptor
+    DescriptorType: 34   ;-- HID REPORT descriptor
     DescriptorLength: 75
 ]
 
