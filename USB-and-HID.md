@@ -1,9 +1,11 @@
 ## USB Basic Concepts
 * http://microchipdeveloper.com/usb:what-is-usb
 * http://microchipdeveloper.com/usb:how-it-works
+* http://www.usbmadesimple.co.uk/
 * https://docs.microsoft.com/en-us/windows-hardware/drivers/usbcon/usb-concepts-for-all-developers
 * https://docs.microsoft.com/en-us/windows-hardware/drivers/hid/introduction-to-hid-concepts
 * https://docs.microsoft.com/en-us/windows-hardware/design/component-guidelines/pen-sample-report-descriptors
+* http://who-t.blogspot.com/2018/12/understanding-hid-report-descriptors.html
 
 **_TL;DR_**
 
