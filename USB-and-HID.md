@@ -256,6 +256,22 @@ reflect dev 'device
     SerialNumber:        "1687DBC3F859CCFFC36D5F71"
     NumConfigurations:   1
 ]
+
+reflect dev 'HID
+== [
+    Length: 9 
+    DescriptorType: 33  ;-- HID_HID_DESCRIPTOR_TYPE
+    HIDVersion: 1.10 
+    Country: 0          ;-- NotDefined
+    NumDescriptors: 1
+    DescriptorType: 34  ;-- HID REPORT descriptor
+    DescriptorLength: 75
+]
+
+reflect dev 'HID-Report
+== [
+    ;TBD
+]
 ```
 
 ## HID Port!
@@ -288,12 +304,12 @@ Just use `HID` instead of `USB`.
 open HID://XXXXXXXXXXX
 ```
 
-### Supported platforms
+## Supported platforms
 
-Microsoft Windows (Windows 7 and later)
-Linux
-macOS (10.11 and later)
+* Microsoft Windows (Windows 7 and later)
+* Linux
+* macOS (10.11 and later)
 
-### Tools
+## Tools
 You can use this tool to check all the USB descriptors and HID Report descriptor.
-https://www.hhdsoftware.com/device-monitoring-studio
+* https://www.hhdsoftware.com/device-monitoring-studio
