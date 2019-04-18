@@ -99,18 +99,16 @@ The format of the USB URL! is not decided yet. Here is a proposal:
 
 The key and value are separated by `=`. The key-value pairs are separated by `&`.
 ```
-USB://VID=xxxx&PID=xxxx&SN=xxxx&PORT=xx&MI=xx&CONFIG=xx
+USB://VID=xxxx&PID=xxxx&SN=xxxx&MI=xx&CONFIG=xx
 
 Keys are supported:
 VID:    vendor id (integer!, mandatory)
 PID:    product id (integer!, mandatory)
 SN:     serial number (string!, optional)
-PORT:   port number (integer!, optional) (which port the device is connecting to, can we use it?)
 MI:     manufacturing interface (integer!, optional) For composite device, specify the interface. 
 CONFIG: configuration (integer!, optional)
 
 Use `VID`, `PID` and `SN` should be able to identify a device uniquely.
-Use `VID`, `PID` and `PORT` should be able to identify a device uniquely.
 ```
 
 A sample:
